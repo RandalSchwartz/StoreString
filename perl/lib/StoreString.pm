@@ -285,6 +285,9 @@ sub _is_finite {
 # Tokenizer
 # ---------------------------------------------------------------------------
 
+my $IDENT_SYMBOL_RE  = qr/\A(?:[A-Za-z_][A-Za-z0-9_]*|(?:[A-Za-z_][A-Za-z0-9_]*:)+)\z/;
+my $WITH_SELECTOR_RE = qr/\A(?:with:){1,4}\z/;
+
 sub _tokenize {
   my ($src) = @_;
   _error('Input must be a defined string', 0) if !defined $src;
@@ -441,7 +444,9 @@ sub _tokenize {
         while ($i < $n && (_is_ident_part(substr($src, $i, 1)) || substr($src, $i, 1) eq ':')) {
           $i++;
         }
-        push @tokens, { type => 'SYMBOL', value => substr($src, $s, $i - $s), pos => $start };
+        my $sym = substr($src, $s, $i - $s);
+        _error("Invalid symbol '#$sym'", $start) if $sym !~ $IDENT_SYMBOL_RE;
+        push @tokens, { type => 'SYMBOL', value => $sym, pos => $start };
         next;
       }
 
@@ -787,11 +792,13 @@ sub _tokenize {
 
     if (blessed($receiver) && $receiver->isa('StoreString::_ClassRef')) {
       my $name = $receiver->name;
-      if (($name eq 'OrderedCollection' || $name eq 'Array') && $selector =~ /\A(?:with:)+\z/) {
-        return [ @$args ];
+      if ($name eq 'OrderedCollection' || $name eq 'Array') {
+        return [ @$args ] if $selector =~ $WITH_SELECTOR_RE;
+        StoreString::_error("Disallowed class message '$selector' on $name");
       }
-      if ($name eq 'Set' && $selector =~ /\A(?:with:)+\z/) {
-        return StoreString::Set->new(@$args);
+      if ($name eq 'Set') {
+        return StoreString::Set->new(@$args) if $selector =~ $WITH_SELECTOR_RE;
+        StoreString::_error("Disallowed class message '$selector' on $name");
       }
       if ($name eq 'Dictionary' || $name eq 'IdentityDictionary') {
         StoreString::_error("Disallowed class message '$selector' on $name");
@@ -916,7 +923,7 @@ sub stringify {
     return '$' . $v->char        if $v->isa('StoreString::Char');
     if ($v->isa('StoreString::Symbol')) {
       my $name = $v->name;
-      return $name =~ /\A[A-Za-z_][A-Za-z0-9_:]*\z/
+      return $name =~ $IDENT_SYMBOL_RE
         ? "#$name"
         : '#' . _escape_single_quoted($name);
     }

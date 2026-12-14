@@ -314,7 +314,11 @@ List<_Tok> _tokenize(String src) {
             (_isIdentPart(src.codeUnitAt(i)) || src.codeUnitAt(i) == 0x3A)) {
           i++;
         }
-        tokens.add(_Tok(_TokType.symbolLit, src.substring(s, i), start));
+        final sym = src.substring(s, i);
+        if (!_identSymbolRe.hasMatch(sym)) {
+          throw StoreStringException("Invalid symbol '#$sym'", start);
+        }
+        tokens.add(_Tok(_TokType.symbolLit, sym, start));
         continue;
       }
       throw StoreStringException('Invalid # literal', start);
@@ -661,16 +665,25 @@ final class _Parser {
     throw StoreStringException("Disallowed binary operator '$op'", pos);
   }
 
-  static final _withSelector = RegExp(r'^with:(with:)*$');
+  static final _withSelector = RegExp(r'^(?:with:){1,4}$');
 
   Object? sendKeyword(Object? receiver, String selector, List<Object?> args) {
     if (receiver is _ClassRef) {
-      if ((receiver.name == 'OrderedCollection' || receiver.name == 'Array') &&
-          _withSelector.hasMatch(selector)) {
-        return List<Object?>.of(args);
+      if (receiver.name == 'OrderedCollection' || receiver.name == 'Array') {
+        if (_withSelector.hasMatch(selector)) {
+          return List<Object?>.of(args);
+        }
+        throw StoreStringException(
+          "Disallowed class message '$selector' on ${receiver.name}",
+        );
       }
-      if (receiver.name == 'Set' && _withSelector.hasMatch(selector)) {
-        return Set<Object?>.of(args);
+      if (receiver.name == 'Set') {
+        if (_withSelector.hasMatch(selector)) {
+          return Set<Object?>.of(args);
+        }
+        throw StoreStringException(
+          "Disallowed class message '$selector' on ${receiver.name}",
+        );
       }
       if (receiver.name == 'Dictionary' ||
           receiver.name == 'IdentityDictionary') {
@@ -750,7 +763,8 @@ String _stringifyLiteralElement(Object? v) {
   return stringifyStoreString(v);
 }
 
-final _identSymbolRe = RegExp(r'^[A-Za-z_][A-Za-z0-9_:]*$');
+final _identSymbolRe =
+    RegExp(r'^(?:[A-Za-z_][A-Za-z0-9_]*|(?:[A-Za-z_][A-Za-z0-9_]*:)+)$');
 
 /// Serializes a native Dart value into canonical Safe StoreString syntax.
 String stringifyStoreString(Object? v) {

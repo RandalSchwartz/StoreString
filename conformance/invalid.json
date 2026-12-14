@@ -58,5 +58,25 @@
     "name": "reject_lowercase_unknown_receiver",
     "input": "osProcess command: 'ls'",
     "reason": "Tagged record classes must start with an uppercase letter"
+  },
+  {
+    "name": "reject_disallowed_collection_class_message",
+    "input": "OrderedCollection foo: 1",
+    "reason": "Built-in collection classes must reject disallowed class messages instead of falling through to StoreRecord"
+  },
+  {
+    "name": "reject_collection_with_arity_exceeded",
+    "input": "Array with: 1 with: 2 with: 3 with: 4 with: 5",
+    "reason": "Built-in collection with: constructors allow at most 4 arguments"
+  },
+  {
+    "name": "reject_malformed_symbol_selector",
+    "input": "#foo:bar",
+    "reason": "Unquoted keyword symbols must end with a colon and consist of valid identifier segments"
+  },
+  {
+    "name": "reject_malformed_symbol_double_colon",
+    "input": "#foo::",
+    "reason": "Unquoted keyword symbols cannot contain empty segments"
   }
 ]

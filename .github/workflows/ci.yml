@@ -58,3 +58,14 @@ jobs:
 
       - name: Run Conformance Tests
         run: node --test js/test/conformance.test.mjs
+
+  perl:
+    name: Test Perl (Ubuntu)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Run Conformance Tests
+        run: prove -v -Iperl/lib perl/t

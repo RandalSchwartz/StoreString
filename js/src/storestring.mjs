@@ -47,6 +47,9 @@ const isIdentPart = (c) => isIdentStart(c) || (c >= '0' && c <= '9');
 const isDigit = (c) => c >= '0' && c <= '9';
 const isUpper = (c) => c >= 'A' && c <= 'Z';
 
+const IDENT_SYMBOL_RE = /^(?:[A-Za-z_][A-Za-z0-9_]*|(?:[A-Za-z_][A-Za-z0-9_]*:)+)$/;
+const WITH_SELECTOR_RE = /^(?:with:){1,4}$/;
+
 function tokenize(src) {
   const tokens = [];
   let i = 0;
@@ -169,7 +172,11 @@ function tokenize(src) {
       if (i < n && isIdentStart(src[i])) {
         const s = i;
         while (i < n && (isIdentPart(src[i]) || src[i] === ':')) i++;
-        tokens.push({ type: 'SYMBOL', value: src.slice(s, i), pos: start });
+        const sym = src.slice(s, i);
+        if (!IDENT_SYMBOL_RE.test(sym)) {
+          throw new StoreStringError(`Invalid symbol '#${sym}'`, start);
+        }
+        tokens.push({ type: 'SYMBOL', value: sym, pos: start });
         continue;
       }
       throw new StoreStringError('Invalid # literal', start);
@@ -440,11 +447,13 @@ class Parser {
 
   sendKeyword(receiver, selector, args) {
     if (receiver instanceof ClassRef) {
-      if ((receiver.name === 'OrderedCollection' || receiver.name === 'Array') && /^with:(with:)*$/.test(selector)) {
-        return [...args];
+      if (receiver.name === 'OrderedCollection' || receiver.name === 'Array') {
+        if (WITH_SELECTOR_RE.test(selector)) return [...args];
+        throw new StoreStringError(`Disallowed class message '${selector}' on ${receiver.name}`);
       }
-      if (receiver.name === 'Set' && /^with:(with:)*$/.test(selector)) {
-        return new Set(args);
+      if (receiver.name === 'Set') {
+        if (WITH_SELECTOR_RE.test(selector)) return new Set(args);
+        throw new StoreStringError(`Disallowed class message '${selector}' on ${receiver.name}`);
       }
       if (receiver.name === 'Dictionary' || receiver.name === 'IdentityDictionary') {
         throw new StoreStringError(`Disallowed class message '${selector}' on ${receiver.name}`);
@@ -511,7 +520,7 @@ export function stringify(v) {
   if (typeof v === 'string') return escapeSingleQuoted(v);
   if (v instanceof StoreChar) return `$${v.char}`;
   if (v instanceof StoreSymbol) {
-    return /^[A-Za-z_][A-Za-z0-9_:]*$/.test(v.name) ? `#${v.name}` : `#${escapeSingleQuoted(v.name)}`;
+    return IDENT_SYMBOL_RE.test(v.name) ? `#${v.name}` : `#${escapeSingleQuoted(v.name)}`;
   }
   if (v instanceof Uint8Array) return `#[${Array.from(v).join(' ')}]`;
   if (v instanceof StoreAssociation) return `(${stringify(v.key)} -> ${stringify(v.value)})`;

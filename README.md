@@ -36,6 +36,7 @@ Dictionary new
 - [`conformance/`](./conformance/) — Language-agnostic golden test corpus (valid expressions, chunk streams, and rejected unsafe/malformed inputs).
 - [`dart/`](./dart/) — Zero-dependency Dart reference implementation (`parse`, `stringify`, `parseChunks`, `stringifyChunks`).
 - [`js/`](./js/) — Zero-dependency JavaScript (ESM, Node 22+) reference implementation.
+- [`perl/`](./perl/) — Zero-dependency Perl 5 reference implementation (`parse`, `stringify`, `parse_chunks`, `stringify_chunks`).
 
 ## Running Conformance Tests
 
@@ -45,6 +46,9 @@ Dictionary new
 
 # JavaScript (Node 22+)
 node --test js/test/conformance.test.mjs
+
+# Perl (5.14+, core modules only)
+prove -Iperl/lib perl/t
 ```
 
 ## License

@@ -55,14 +55,16 @@
   },
   {
     "name": "symbols",
-    "input": "#(#Target80 #at:put: #'hello world' #'it''s')",
+    "input": "#(#Target80 #at:put: #'hello world' #'it''s' #'foo:bar' #'a::b')",
     "expected": {
       "type": "array",
       "value": [
         { "type": "symbol", "value": "Target80" },
         { "type": "symbol", "value": "at:put:" },
         { "type": "symbol", "value": "hello world" },
-        { "type": "symbol", "value": "it's" }
+        { "type": "symbol", "value": "it's" },
+        { "type": "symbol", "value": "foo:bar" },
+        { "type": "symbol", "value": "a::b" }
       ]
     }
   },

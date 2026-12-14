@@ -1,0 +1,23 @@
+# OS & editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Dart
+**/.dart_tool/
+**/build/
+**/pubspec.lock
+
+# JavaScript / Node
+**/node_modules/
+
+# Perl
+**/blib/
+**/MYMETA.*
+**/_build/
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/

@@ -1,0 +1,165 @@
+[
+  {
+    "name": "nil_literal",
+    "input": "nil",
+    "expected": { "type": "nil" }
+  },
+  {
+    "name": "booleans",
+    "input": "#(true false)",
+    "expected": {
+      "type": "array",
+      "value": [
+        { "type": "bool", "value": true },
+        { "type": "bool", "value": false }
+      ]
+    }
+  },
+  {
+    "name": "integers_and_radix",
+    "input": "#(0 42 -17 16rFF 2r1010 -16r2A)",
+    "expected": {
+      "type": "array",
+      "value": [
+        { "type": "int", "value": 0 },
+        { "type": "int", "value": 42 },
+        { "type": "int", "value": -17 },
+        { "type": "int", "value": 255 },
+        { "type": "int", "value": 10 },
+        { "type": "int", "value": -42 }
+      ]
+    }
+  },
+  {
+    "name": "floats",
+    "input": "#(3.14 -0.5 1.5e-3 2.0e+2)",
+    "expected": {
+      "type": "array",
+      "value": [
+        { "type": "float", "value": 3.14 },
+        { "type": "float", "value": -0.5 },
+        { "type": "float", "value": 0.0015 },
+        { "type": "float", "value": 200.0 }
+      ]
+    }
+  },
+  {
+    "name": "string_with_escaped_quotes_and_comment",
+    "input": "\"a Smalltalk comment with \"\"quotes\"\"\" 'don''t panic'",
+    "expected": { "type": "string", "value": "don't panic" }
+  },
+  {
+    "name": "character_literal",
+    "input": "$!",
+    "expected": { "type": "char", "value": "!" }
+  },
+  {
+    "name": "symbols",
+    "input": "#(#Target80 #at:put: #'hello world' #'it''s')",
+    "expected": {
+      "type": "array",
+      "value": [
+        { "type": "symbol", "value": "Target80" },
+        { "type": "symbol", "value": "at:put:" },
+        { "type": "symbol", "value": "hello world" },
+        { "type": "symbol", "value": "it's" }
+      ]
+    }
+  },
+  {
+    "name": "literal_array_bare_symbols_and_nesting",
+    "input": "#(fred barney (1 2 nil true))",
+    "expected": {
+      "type": "array",
+      "value": [
+        { "type": "symbol", "value": "fred" },
+        { "type": "symbol", "value": "barney" },
+        {
+          "type": "array",
+          "value": [
+            { "type": "int", "value": 1 },
+            { "type": "int", "value": 2 },
+            { "type": "nil" },
+            { "type": "bool", "value": true }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "byte_array",
+    "input": "#[0 127 255]",
+    "expected": { "type": "bytes", "value": [0, 127, 255] }
+  },
+  {
+    "name": "point_and_association",
+    "input": "#origin -> (10@20)",
+    "expected": {
+      "type": "assoc",
+      "key": { "type": "symbol", "value": "origin" },
+      "value": {
+        "type": "point",
+        "x": { "type": "int", "value": 10 },
+        "y": { "type": "int", "value": 20 }
+      }
+    }
+  },
+  {
+    "name": "dictionary_cascade",
+    "input": "(Dictionary new at: #branch put: 'main'; at: #count put: 3; yourself)",
+    "expected": {
+      "type": "dict",
+      "entries": [
+        [{ "type": "symbol", "value": "branch" }, { "type": "string", "value": "main" }],
+        [{ "type": "symbol", "value": "count" }, { "type": "int", "value": 3 }]
+      ]
+    }
+  },
+  {
+    "name": "ordered_collection_and_set",
+    "input": "(OrderedCollection new add: (Set new add: #a; add: #b; yourself); add: 'done'; yourself)",
+    "expected": {
+      "type": "array",
+      "value": [
+        {
+          "type": "set",
+          "value": [
+            { "type": "symbol", "value": "a" },
+            { "type": "symbol", "value": "b" }
+          ]
+        },
+        { "type": "string", "value": "done" }
+      ]
+    }
+  },
+  {
+    "name": "tagged_record_keyword_constructor",
+    "input": "MethodContext sender: nil target: #Target80 pc: 80",
+    "expected": {
+      "type": "record",
+      "class": "MethodContext",
+      "fields": {
+        "sender": { "type": "nil" },
+        "target": { "type": "symbol", "value": "Target80" },
+        "pc": { "type": "int", "value": 80 }
+      }
+    }
+  },
+  {
+    "name": "tagged_record_builder_cascade",
+    "input": "User new name: 'Ward'; role: #inventor; yourself",
+    "expected": {
+      "type": "record",
+      "class": "User",
+      "fields": {
+        "name": { "type": "string", "value": "Ward" },
+        "role": { "type": "symbol", "value": "inventor" }
+      }
+    }
+  },
+  {
+    "name": "cascade_returns_last_message_value",
+    "input": "Dictionary new at: #a put: 1; at: #b put: 2",
+    "expected": { "type": "int", "value": 2 }
+  }
+]

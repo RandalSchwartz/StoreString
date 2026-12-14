@@ -1,0 +1,62 @@
+[
+  {
+    "name": "reject_block_closure",
+    "input": "[ :x | x + 1 ]",
+    "reason": "Blocks are forbidden in Safe StoreString"
+  },
+  {
+    "name": "reject_assignment",
+    "input": "x := 42",
+    "reason": "Assignments are forbidden"
+  },
+  {
+    "name": "reject_return",
+    "input": "^ 42",
+    "reason": "Returns are forbidden"
+  },
+  {
+    "name": "reject_temporaries",
+    "input": "| x | x",
+    "reason": "Temporary declarations are forbidden"
+  },
+  {
+    "name": "reject_dynamic_brace_array",
+    "input": "{ 1 . 2 }",
+    "reason": "Dynamic brace arrays are forbidden"
+  },
+  {
+    "name": "reject_arbitrary_unary_message",
+    "input": "Smalltalk quitPrimitive",
+    "reason": "Only 'new' and 'yourself' unary messages are allowed"
+  },
+  {
+    "name": "reject_non_allowlisted_binary_op",
+    "input": "1 + 2",
+    "reason": "Only '->' and '@' binary operators are allowed"
+  },
+  {
+    "name": "reject_byte_array_out_of_range",
+    "input": "#[0 256]",
+    "reason": "ByteArray elements must be 0..255"
+  },
+  {
+    "name": "reject_unterminated_string",
+    "input": "'hello",
+    "reason": "Unterminated string literal"
+  },
+  {
+    "name": "reject_unterminated_comment",
+    "input": "\"unclosed comment",
+    "reason": "Unterminated comment"
+  },
+  {
+    "name": "reject_trailing_garbage",
+    "input": "42 'extra'",
+    "reason": "Unexpected trailing tokens"
+  },
+  {
+    "name": "reject_lowercase_unknown_receiver",
+    "input": "osProcess command: 'ls'",
+    "reason": "Tagged record classes must start with an uppercase letter"
+  }
+]

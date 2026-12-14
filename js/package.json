@@ -1,0 +1,14 @@
+{
+  "name": "storestring",
+  "version": "0.1.0",
+  "description": "Cross-language, sandbox-safe Smalltalk-80 #storeString and chunk fileout parser/serializer",
+  "type": "module",
+  "main": "./src/storestring.mjs",
+  "exports": {
+    ".": "./src/storestring.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/conformance.test.mjs"
+  },
+  "license": "MIT"
+}

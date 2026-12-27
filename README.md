@@ -37,6 +37,7 @@ Dictionary new
 - [`dart/`](./dart/) — Zero-dependency Dart reference implementation (`parse`, `stringify`, `parseChunks`, `stringifyChunks`).
 - [`js/`](./js/) — Zero-dependency JavaScript (ESM, Node 22+) reference implementation.
 - [`perl/`](./perl/) — Zero-dependency Perl 5 reference implementation (`parse`, `stringify`, `parse_chunks`, `stringify_chunks`).
+- [`python/`](./python/) — Zero-dependency Python (3.10+, standard library only) reference implementation (`parse`, `stringify`, `parse_chunks`, `stringify_chunks`).
 
 ## Running Conformance Tests
 
@@ -49,6 +50,9 @@ node --test js/test/conformance.test.mjs
 
 # Perl (5.14+, core modules only)
 prove -Iperl/lib perl/t
+
+# Python (3.10+, standard library only)
+python3 -m unittest discover -s python/tests -v
 ```
 
 ## License

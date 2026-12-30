@@ -10,13 +10,13 @@ keywords = ["smalltalk", "parser", "serialization", "wire-format", "file-format"
 categories = ["parser-implementations", "encoding", "data-structures", "no-std"]
 rust-version = "1.70"
 
-[features]
-default = ["std"]
-std = []
-
 # Keeps the nested `fuzz/` crate (nightly-only) out of this package's
 # workspace and MSRV. See `cargo fuzz` docs.
 [workspace]
 exclude = ["fuzz"]
+
+[features]
+default = ["std"]
+std = []
 
 [dependencies]

@@ -1,0 +1,9 @@
+"Agent checkpoint state"
+MethodContext
+  sender: nil
+  target: #Target80
+  commitments: (Dictionary new
+    at: #branch put: 'main';
+    at: #tags put: (Set new add: #green; add: #verified; yourself);
+    at: #bytes put: #[1 2 255];
+    yourself)

@@ -1,0 +1,22 @@
+[package]
+name = "storestring"
+version = "0.1.0"
+edition = "2021"
+description = "Cross-language, sandbox-safe Smalltalk-80 #storeString and chunk fileout parser/serializer (zero dependencies)."
+repository = "https://github.com/jzombie/StoreString"
+license = "MIT"
+authors = ["Jeremy Harris <jeremy.harris@zenosmosis.com>"]
+keywords = ["smalltalk", "parser", "serialization", "wire-format", "file-format"]
+categories = ["parser-implementations", "encoding", "data-structures", "no-std"]
+rust-version = "1.70"
+
+# Keeps the nested `fuzz/` crate (nightly-only) out of this package's
+# workspace and MSRV. See `cargo fuzz` docs.
+[workspace]
+exclude = ["fuzz"]
+
+[features]
+default = ["std"]
+std = []
+
+[dependencies]

@@ -1,0 +1,10 @@
+StoreString — Rust implementation
+
+The Rust crate in this directory (rust/) is
+Copyright (c) 2026 Jeremy Harris and is licensed under the MIT License
+(see LICENSE in this directory).
+
+The remainder of the StoreString repository (SPEC.md, the conformance
+corpus, and the Dart/JavaScript/Perl implementations) is
+Copyright (c) 2026 Randal L. Schwartz, also licensed under the MIT
+License (see ../LICENSE).

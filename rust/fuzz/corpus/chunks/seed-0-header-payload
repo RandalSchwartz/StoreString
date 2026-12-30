@@ -1,0 +1,5 @@
+!Snapshot recordFor: 'checkpoint' stamp: 'rls 2026-12-13T17:30Z'!
+Dictionary new
+  at: #target put: #Target80;
+  at: #note put: 'Hello!! World!!';
+  yourself!

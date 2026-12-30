@@ -21,3 +21,7 @@
 **/__pycache__/
 **/*.pyc
 **/.pytest_cache/
+
+# Rust
+**/target/
+/rust/Cargo.lock

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [0.1.0] - 2026-12-29
 
 - Initial Rust implementation of StoreString: zero dependencies,
   `no_std`-capable, MSRV 1.70.

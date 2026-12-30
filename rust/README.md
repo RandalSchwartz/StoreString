@@ -164,4 +164,4 @@ Allocation counts are deterministic; times vary by machine.
 
 ## License
 
-MIT — see [LICENSE](https://github.com/jzombie/StoreString/blob/main/LICENSE).
+MIT — see [LICENSE](./LICENSE).

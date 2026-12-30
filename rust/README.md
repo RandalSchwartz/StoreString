@@ -158,7 +158,7 @@ cargo run --release --manifest-path rust/Cargo.toml --example perf
 cargo run --release --manifest-path rust/Cargo.toml --example canon_bench
 ```
 
-`canon_bench` prints one line per workload, e.g.:
+`canon_bench` prints one line per workload.
 
 Allocation counts are deterministic; times vary by machine.
 

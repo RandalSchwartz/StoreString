@@ -1,0 +1,4 @@
+# cargo-fuzz working files; the seed-* inputs under corpus/ are tracked.
+/artifacts/
+/corpus/*/*
+!/corpus/*/seed-*
